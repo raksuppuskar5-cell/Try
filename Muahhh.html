@@ -1,0 +1,866 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Reshu Mayuleee ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --maroon: #650d26;
+    --red: #a4163d;
+    --navy: #101c3b;
+    --pink: #ffb6c9;
+    --cream: #fff0e9;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #762039, #300d26 55%, #0b142c);
+    color: var(--cream);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    animation: floatUp linear forwards;
+    opacity: .6;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.rose {
+    position: fixed;
+    top: -50px;
+    z-index: 100;
+    pointer-events: none;
+    animation: roseFall linear forwards;
+}
+
+@keyframes roseFall {
+    to {
+        transform: translateY(115vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: min(92%, 650px);
+    margin: auto;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 0;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    text-align: center;
+    animation: appear .8s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.small-heading {
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: #ffb8c9;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(48px, 11vw, 76px);
+    line-height: 1.15;
+    color: #ffd5df;
+    text-shadow: 0 0 25px #e84c79;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 6vw, 36px);
+    margin-bottom: 18px;
+    color: #ffe0e5;
+}
+
+p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #f5dce5;
+}
+
+.main-heart {
+    font-size: 65px;
+    display: block;
+    margin: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+.main-btn {
+    border: 1px solid #ff9cb8;
+    color: white;
+    background: linear-gradient(135deg, #a4163d, #64122e);
+    padding: 16px 30px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 30px;
+    box-shadow: 0 0 25px #e63c7044;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px #ff729c99;
+}
+
+.sub-text {
+    margin-top: 22px;
+    color: #e9b5c7;
+    font-size: 12px;
+}
+
+/* Question cards */
+
+.question-card {
+    background: linear-gradient(145deg, #60182fdd, #101c3beF);
+    border: 1px solid #d77b9a66;
+    border-radius: 25px;
+    padding: 30px 22px;
+    box-shadow: 0 15px 50px #0005;
+}
+
+.question-number {
+    color: #ffadc3;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.options {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.option {
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid #e69ab455;
+    background: #ffffff0c;
+    color: #ffe8ef;
+    font-size: 13px;
+    transition: .25s;
+    text-align: left;
+}
+
+.option:hover {
+    background: #a4163d88;
+    border-color: #ffb6c9;
+    transform: translateX(5px);
+}
+
+.feedback {
+    margin-top: 20px;
+    min-height: 45px;
+    color: #ffc0d2;
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px;
+}
+
+.next-btn {
+    display: none;
+    margin-top: 15px;
+}
+
+/* Love letter */
+
+.letter {
+    background: linear-gradient(140deg, #fff0e5, #f8cbd6);
+    color: #561329;
+    border-radius: 20px;
+    padding: 30px 24px;
+    text-align: left;
+    box-shadow: 0 15px 50px #0005;
+}
+
+.letter h2 {
+    color: #801c3c;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 39px;
+}
+
+.letter p {
+    color: #561329;
+    margin-bottom: 15px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    text-align: right;
+    font-size: 27px;
+    color: #a4163d;
+    margin-top: 20px;
+}
+
+/* Cake */
+
+.cake {
+    font-size: 100px;
+    margin: 20px;
+    animation: cakeBounce 2s infinite;
+}
+
+@keyframes cakeBounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.candle-note {
+    color: #ffb6c9;
+    margin-top: 10px;
+}
+
+/* Final */
+
+.final-card {
+    background: linear-gradient(145deg, #70162fdd, #101c3bee);
+    padding: 35px 23px;
+    border: 1px solid #ffb6c955;
+    border-radius: 25px;
+    box-shadow: 0 0 60px #e84c7940;
+}
+
+.final-message {
+    font-family: 'Dancing Script', cursive;
+    font-size: 35px;
+    line-height: 1.5;
+    color: #ffd1de;
+    margin: 20px 0;
+}
+
+footer {
+    font-size: 11px;
+    color: #dcaabd;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<div class="container">
+
+<!-- SCREEN 1: OPENING -->
+
+<section class="screen active" id="screen1">
+    <div class="small-heading">A little surprise made with love</div>
+
+    <span class="main-heart">❤️</span>
+
+    <h1>Heyyy My Reshu Mayuleee!</h1>
+
+    <p style="margin-top:20px">
+        Someone has been waiting to tell you something
+        very, very special...
+    </p>
+
+    <p style="margin-top:12px">
+        And that someone loves you more than words can explain. 🥹
+    </p>
+
+    <button class="main-btn" onclick="startSurprise()">
+        Click Here Meriii Mayaluuuu ❤️
+    </button>
+
+    <div class="sub-text">
+        Made with endless love, just for you 🌹
+    </div>
+</section>
+
+
+<!-- SCREEN 2: WELCOME -->
+
+<section class="screen" id="screen2">
+
+    <div class="small-heading">Today is all about YOU</div>
+
+    <h1>Happy Birthdayyy!</h1>
+
+    <h2 style="font-family:'Dancing Script'; color:#ff9db8">
+        My Reshu Mayuleee ❤️
+    </h2>
+
+    <span class="main-heart">🌹</span>
+
+    <p>
+        Even though I cannot be beside you right now,
+        I wanted to make something special that could
+        carry a little piece of my heart to you.
+    </p>
+
+    <p style="margin-top:15px">
+        Soooo, my birthday girl, are you ready for
+        a little game? Hehehe! 😚
+    </p>
+
+    <button class="main-btn" onclick="showScreen(3)">
+        Let's Playyy, My Love 💗
+    </button>
+
+</section>
+
+
+<!-- SCREEN 3: QUESTIONS -->
+
+<section class="screen" id="screen3">
+
+    <div class="small-heading">A little love quiz</div>
+
+    <div class="question-card">
+
+        <div class="question-number" id="questionNumber">
+            QUESTION 01 / 10
+        </div>
+
+        <h2 id="questionText">Loading...</h2>
+
+        <p id="questionSub">Choose your answer, beautiful!</p>
+
+        <div class="options" id="options"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <button class="main-btn next-btn" id="nextBtn" onclick="nextQuestion()">
+            Next Questionnn 💕
+        </button>
+
+    </div>
+
+    <p class="sub-text">Warning: Too much cuteness ahead! 😂❤️</p>
+
+</section>
+
+
+<!-- SCREEN 4: LOVE LETTER -->
+
+<section class="screen" id="screen4">
+
+    <div class="small-heading">Something from my heart</div>
+
+    <div class="letter">
+
+        <h2>My Dearest Reshu ❤️</h2>
+
+        <p>My beautiful Reshu Mayuleee,</p>
+
+        <p>
+            Happiest Birthday to the most special girl
+            in my world. ❤️
+        </p>
+
+        <p>
+            I wish I could be right there beside you today,
+            holding your hand, bringing you a beautiful cake,
+            watching you smile and making this day even
+            more special.
+        </p>
+
+        <p>
+            But even though distance is keeping us apart
+            right now, please remember that you are always
+            close to my heart.
+        </p>
+
+        <p>
+            I don't know how to explain how much you mean
+            to me. You make my days brighter, my smile
+            bigger and my heart happier.
+        </p>
+
+        <p>
+            I want to see you happy, I want to see you
+            achieve everything you dream of, and I want
+            to keep giving you reasons to smile.
+        </p>
+
+        <p>
+            Thank you for being YOU. Thank you for being
+            my favourite person. And thank you for making
+            my world so beautiful.
+        </p>
+
+        <p>
+            I love youuu soooo soooo sooo muchhhh,
+            my Mayuleee. More than these little words
+            could ever express. 🥹❤️
+        </p>
+
+        <div class="signature">
+            Forever yours,<br>
+            Your Puskar ❤️
+        </div>
+
+    </div>
+
+    <button class="main-btn" onclick="showScreen(5)">
+        One More Surpriseee 🎂
+    </button>
+
+</section>
+
+
+<!-- SCREEN 5: VIRTUAL CAKE -->
+
+<section class="screen" id="screen5">
+
+    <div class="small-heading">A little cake from far away</div>
+
+    <h1>Make a Wishhh!</h1>
+
+    <div class="cake" id="cake">🎂</div>
+
+    <h2 style="font-family:'Dancing Script'">
+        For My Birthday Princess 👑
+    </h2>
+
+    <p>
+        I wish I could bring you a real cake today.
+        But until that day comes, here's a little
+        virtual one from me. ❤️
+    </p>
+
+    <p class="candle-note" id="candleNote">
+        Close your eyes, make a wish and blow your candles! 🥹
+    </p>
+
+    <button class="main-btn" id="blowBtn" onclick="blowCandles()">
+        Blow The Candles! 🕯️
+    </button>
+
+    <button class="main-btn" id="finalBtn" style="display:none"
+        onclick="showScreen(6)">
+        Open Your Final Surprise 💌
+    </button>
+
+</section>
+
+
+<!-- SCREEN 6: FINAL MESSAGE -->
+
+<section class="screen" id="screen6">
+
+    <div class="final-card">
+
+        <div class="small-heading">One last thing, my love</div>
+
+        <span class="main-heart">❤️</span>
+
+        <h1 style="font-size:55px">
+            Happy Birthday
+        </h1>
+
+        <h2 style="font-family:'Dancing Script'; color:#ffb6c9">
+            Reshu Mayuleee!
+        </h2>
+
+        <div class="final-message">
+            You are my favourite hello,
+            my sweetest thought,
+            and my biggest happiness.
+        </div>
+
+        <p>
+            Distance may keep me away from you today,
+            but it can never reduce the love I have for you.
+        </p>
+
+        <p style="margin-top:18px">
+            One day, I hope to celebrate your birthday
+            right beside you, with a real cake,
+            real roses and the biggest hug everrr. 🥹
+        </p>
+
+        <h2 style="font-family:'Dancing Script'; margin-top:25px">
+            I LOVE YOUUU SO MUCHHH! ❤️
+        </h2>
+
+        <p>Forever and always, your Puskar.</p>
+
+        <footer>
+            Made with 100000000000% love for Reshu Mayuleee 🌹
+        </footer>
+
+    </div>
+
+    <button class="main-btn" onclick="celebrateAgain()">
+        Send More Loveeee! 🌹
+    </button>
+
+</section>
+
+</div>
+
+
+<script>
+
+// FLOATING HEARTS
+
+const particles = document.getElementById("particles");
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const symbols = ["❤️", "💕", "💗", "💖", "✨"];
+
+    heart.innerHTML = symbols[
+        Math.floor(Math.random() * symbols.length)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (12 + Math.random() * 18) + "px";
+    heart.style.animationDuration = (7 + Math.random() * 8) + "s";
+
+    particles.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 15000);
+}
+
+setInterval(createHeart, 650);
+
+
+// ROSE RAIN
+
+function roseRain() {
+
+    const roses = ["🌹", "🌹", "🌷", "💗", "❤️"];
+
+    for (let i = 0; i < 45; i++) {
+
+        setTimeout(() => {
+
+            const rose = document.createElement("div");
+
+            rose.className = "rose";
+
+            rose.innerHTML = roses[
+                Math.floor(Math.random() * roses.length)
+            ];
+
+            rose.style.left = Math.random() * 100 + "vw";
+            rose.style.fontSize = (20 + Math.random() * 25) + "px";
+            rose.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+            document.body.appendChild(rose);
+
+            setTimeout(() => rose.remove(), 8000);
+
+        }, i * 70);
+    }
+}
+
+
+// SCREEN NAVIGATION
+
+function showScreen(number) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number).classList.add("active");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startSurprise() {
+
+    roseRain();
+
+    setTimeout(() => {
+        showScreen(2);
+    }, 600);
+
+}
+
+
+// QUESTIONS
+
+const questions = [
+
+    {
+        question: "How much does Puskar love youuu? ❤️",
+        sub: "Think carefully, Mayuleee! Hehehe.",
+        options: [
+            "Aali aali dheraiii 😚",
+            "Very much muchhh muchhhh 💗",
+            "More than the entire universeeee 🌍",
+            "There is no limittttt! ♾️"
+        ],
+        feedback: "CORRECTTT! But even this is not enough to explain it! 😭❤️"
+    },
+
+    {
+        question: "Who is Puskar's favourite girl? 👀",
+        sub: "This should be an easy one!",
+        options: [
+            "Reshuuu Mayuleee 💕",
+            "Some random girl 😂",
+            "His favourite Mayalu 🌹",
+            "Obviously YOUUUUU! ❤️"
+        ],
+        feedback: "Of courseee! YOU ARE HIS FAVOURITEEEE! 😘"
+    },
+
+    {
+        question: "What does Puskar want most right now? 🥺",
+        sub: "Guess what is going on in his heart.",
+        options: [
+            "A million rupees 💸",
+            "To see your beautiful smile 😍",
+            "To sleep all day 😂",
+            "To eat pizza 🍕"
+        ],
+        feedback: "YESSS! He just wants to see that beautiful smile! ❤️"
+    },
+
+    {
+        question: "If Puskar could teleport anywhere, where would he go?",
+        sub: "You already know the answer, Mayuleee!",
+        options: [
+            "Paris 🇫🇷",
+            "Maldives 🏝️",
+            "Straight to Reshuuu! 🥹",
+            "The Moon 🌙"
+        ],
+        feedback: "STRAIGHT TO YOUUU! No second thoughts! 😭💕"
+    },
+
+    {
+        question: "What does Reshu mean to Puskar? 💗",
+        sub: "Choose from your heart!",
+        options: [
+            "Just another person",
+            "A little happiness",
+            "His favourite human being ❤️",
+            "His whole beautiful world 🌎"
+        ],
+        feedback: "You are SOOOO special to him, Mayuleee! 🥹"
+    },
+
+    {
+        question: "How many kisses does Puskar want to give you? 😘",
+        sub: "Hehehe, don't be shy!",
+        options: [
+            "Oneeee 😚",
+            "Ten thousand 💋",
+            "One millionnnn 💕",
+            "INFINITE KISSESSSS! ♾️"
+        ],
+        feedback: "MUAHHHHHH! Sending you a million kisses! 😘😘"
+    },
+
+    {
+        question: "What should Puskar do on your next birthday? 🎂",
+        sub: "Let's see what you choose!",
+        options: [
+            "Bring a BIG cake 🎂",
+            "Bring beautiful roses 🌹",
+            "Give you the biggest hug everrr 🫂",
+            "ALL OF THE ABOVE! ❤️"
+        ],
+        feedback: "DEALLLL! All of them, my princess! 🥹❤️"
+    },
+
+    {
+        question: "Who is the cutest girl in Puskar's eyes? 😍",
+        sub: "No cheating!",
+        options: [
+            "Reshu Mayuleee",
+            "His beautiful Reshuuu",
+            "His little princess 👑",
+            "ALL ANSWERS ARE CORRECT! 💗"
+        ],
+        feedback: "You win every single time, my Mayuleee! 💕"
+    },
+
+    {
+        question: "What does Puskar wish for you today? ✨",
+        sub: "A very important question!",
+        options: [
+            "Lots of happiness",
+            "Success in everything",
+            "A lifetime of beautiful smiles",
+            "ALL OF THESE AND SO MUCH MORE! ❤️"
+        ],
+        feedback: "May all your beautiful dreams come true! 🌹"
+    },
+
+    {
+        question: "One last question... Do you know how special you are? 🥹",
+        sub: "This answer comes straight from Puskar's heart.",
+        options: [
+            "Maybeee a little bit",
+            "I think sooo",
+            "I'm VERY special! 😌",
+            "I'm Puskar's entire universeeee! ❤️"
+        ],
+        feedback: "YESSSS! YOU ARE HIS WHOLE UNIVERSE! 🌎❤️"
+    }
+
+];
+
+let currentQuestion = 0;
+
+function loadQuestion() {
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionNumber").innerText =
+        `QUESTION ${String(currentQuestion + 1).padStart(2, "0")} / 10`;
+
+    document.getElementById("questionText").innerText = q.question;
+
+    document.getElementById("questionSub").innerText = q.sub;
+
+    document.getElementById("feedback").innerText = "";
+
+    document.getElementById("nextBtn").style.display = "none";
+
+    const options = document.getElementById("options");
+
+    options.innerHTML = "";
+
+    q.options.forEach(option => {
+
+        const btn = document.createElement("button");
+
+        btn.className = "option";
+        btn.innerText = option;
+
+        btn.onclick = () => {
+
+            document.querySelectorAll(".option").forEach(b => {
+                b.style.pointerEvents = "none";
+                b.style.opacity = ".65";
+            });
+
+            btn.style.background = "#a4163d";
+            btn.style.opacity = "1";
+
+            document.getElementById("feedback").innerText = q.feedback;
+
+            document.getElementById("nextBtn").style.display = "inline-block";
+
+            roseRain();
+        };
+
+        options.appendChild(btn);
+
+    });
+
+}
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        loadQuestion();
+    } else {
+        showScreen(4);
+        roseRain();
+    }
+
+}
+
+
+// CAKE CANDLES
+
+function blowCandles() {
+
+    document.getElementById("cake").innerHTML = "🎂✨";
+
+    document.getElementById("candleNote").innerHTML =
+        "YAYYYYY! Your wish has been sent to the universe! 🌟❤️";
+
+    document.getElementById("blowBtn").style.display = "none";
+
+    document.getElementById("finalBtn").style.display = "inline-block";
+
+    roseRain();
+
+}
+
+
+// FINAL CELEBRATION
+
+function celebrateAgain() {
+
+    roseRain();
+
+    setTimeout(roseRain, 1000);
+    setTimeout(roseRain, 2000);
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
